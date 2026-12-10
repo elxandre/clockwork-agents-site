@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clockwork Agents | Outbound systems that book sales calls</title>
+<meta name="description" content="Clockwork Agents builds outbound systems for recruitment agencies, high-ticket SaaS and accounting firms: lead lists, personalised cold email and follow-ups that put meetings on your calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --steel:#EEF1F4;      /* page */
+    --slate:#1F3A5F;      /* primary ink + blocks */
+    --graphite:#2B2D31;   /* body text */
+    --brass:#A8823F;      /* single accent */
+    --mist:#C9D2DB;       /* rules */
+    --white:#FFFFFF;
+    --display:"Bricolage Grotesque", system-ui, sans-serif;
+    --body:"IBM Plex Sans", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--steel);color:var(--graphite);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* header */
+  .top{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+  .brand{font:800 1.15rem/1 var(--display);color:var(--slate);text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand svg{width:26px;height:26px}
+  .top a.mail{font-weight:500;color:var(--slate);text-decoration:none;border-bottom:2px solid var(--mist);padding-bottom:2px}
+  .top a.mail:hover{border-color:var(--brass)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:start;padding:56px 0 96px}
+  h1{font:800 clamp(2.6rem,5.6vw,4.4rem)/1.02 var(--display);color:var(--slate);letter-spacing:-.025em;max-width:13ch}
+  .lede{font-size:1.2rem;max-width:34em;margin:28px 0 36px;color:var(--graphite)}
+  .cta{display:inline-block;background:var(--slate);color:var(--white);text-decoration:none;font-weight:600;padding:16px 26px;border-radius:6px}
+  .cta:hover{background:#16304F}
+  .cta-note{display:block;margin-top:14px;font-size:.95rem;color:#5B6470}
+
+  /* the day-in-the-system clock */
+  .day{background:var(--white);border:1px solid var(--mist);border-radius:14px;padding:26px 26px 18px}
+  .day h2{font:700 1.05rem/1.3 var(--display);color:var(--slate);margin-bottom:4px}
+  .day p.sub{font-size:.9rem;color:#5B6470;margin-bottom:18px}
+  .day ol{list-style:none;position:relative}
+  .day ol::before{content:"";position:absolute;left:52px;top:8px;bottom:8px;width:2px;background:var(--mist)}
+  .day li{display:grid;grid-template-columns:44px 1fr;gap:22px;padding:9px 0;position:relative;opacity:.35;transition:opacity .4s}
+  .day li.on{opacity:1}
+  .day li::after{content:"";position:absolute;left:48px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--white);border:2px solid var(--mist)}
+  .day li.on::after{border-color:var(--brass);background:var(--brass)}
+  .day time{font:600 .95rem/1.5 var(--body);font-variant-numeric:tabular-nums;color:var(--slate)}
+  .day span{font-size:.97rem;line-height:1.5}
+  .day li.meeting span{font-weight:600;color:var(--slate)}
+
+  /* sections */
+  section{padding:88px 0;border-top:1px solid var(--mist)}
+  h2.sec{font:800 clamp(1.8rem,3.4vw,2.6rem)/1.08 var(--display);color:var(--slate);letter-spacing:-.02em;max-width:20ch;margin-bottom:40px}
+
+  .who{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .who h3{font:700 1.25rem/1.25 var(--display);color:var(--slate);margin-bottom:10px}
+  .who p{max-width:32ch}
+
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--mist);border-radius:14px;background:var(--white);overflow:hidden}
+  .proof div{padding:32px 28px;border-right:1px solid var(--mist)}
+  .proof div:last-child{border-right:0}
+  .proof strong{display:block;font:800 2.3rem/1 var(--display);color:var(--slate);letter-spacing:-.02em;margin-bottom:12px}
+  .proof span{font-size:.98rem}
+  .logos{margin-top:28px;max-width:60em;color:#5B6470}
+
+  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .steps li{counter-increment:s}
+  .steps li::before{content:counter(s);display:block;font:800 3rem/1 var(--display);color:var(--brass);margin-bottom:14px}
+  .steps h3{font:700 1.2rem/1.3 var(--display);color:var(--slate);margin-bottom:8px}
+  .steps p{max-width:32ch}
+
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+  .about p{max-width:36em;margin-bottom:16px}
+
+  .close{background:var(--slate);color:var(--white);border-radius:18px;padding:64px 56px;margin:0 0 88px}
+  .close h2{font:800 clamp(1.9rem,3.6vw,2.8rem)/1.08 var(--display);letter-spacing:-.02em;max-width:18ch;margin-bottom:18px}
+  .close p{max-width:36em;color:#D8E0E8;margin-bottom:30px}
+  .close .cta{background:var(--brass);color:var(--white)}
+  .close .cta:hover{background:#94722F}
+
+  footer{padding:0 0 40px;color:#5B6470;font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:880px){
+    .hero,.about{grid-template-columns:1fr;gap:44px}
+    .who,.steps{grid-template-columns:1fr;gap:32px}
+    .proof{grid-template-columns:1fr}
+    .proof div{border-right:0;border-bottom:1px solid var(--mist)}
+    .proof div:last-child{border-bottom:0}
+    .close{padding:44px 28px}
+  }
+  @media (prefers-reduced-motion:reduce){.day li{opacity:1;transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/" aria-label="Clockwork Agents home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#1F3A5F" stroke-width="3"/><path d="M16 8v8l6 4" fill="none" stroke="#A8823F" stroke-width="3" stroke-linecap="round"/></svg>
+      Clockwork Agents
+    </a>
+    <a class="mail" href="mailto:alexandru@getclockworkagents.com">alexandru@getclockworkagents.com</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Outbound that puts sales calls on your calendar.</h1>
+        <p class="lede">I build outbound systems for recruitment agencies, high-ticket SaaS and accounting firms. The system finds the right people, writes to each one like a human would, follows up, and hands you the replies that want to talk.</p>
+        <a class="cta" href="mailto:alexandru@getclockworkagents.com?subject=Outbound%20for%20my%20company">Email Alexandru</a>      </div>
+
+      <aside class="day" aria-label="What the system does in one day">
+        <h2>One Tuesday, inside the system</h2>
+        <p class="sub">Everything before the call runs on its own.</p>
+        <ol id="day">
+          <li><time>06:40</time><span>Pulls 120 new companies that match your best clients</span></li>
+          <li><time>07:05</time><span>Finds the decision-maker at each and checks the email is real</span></li>
+          <li><time>07:30</time><span>Reads their site and recent news, writes a first line about them</span></li>
+          <li><time>09:00</time><span>Sends 60 emails across warmed-up inboxes, spaced out</span></li>
+          <li><time>11:15</time><span>Follows up with Monday's batch who haven't answered</span></li>
+          <li><time>14:20</time><span>Sorts replies: interested, not now, wrong person</span></li>
+          <li class="meeting"><time>15:00</time><span>You get a booked call with a CFO who asked for one</span></li>
+        </ol>
+      </aside>
+    </div>
+
+    <section id="who">
+      <h2 class="sec">Built for three kinds of firms</h2>
+      <div class="who">
+        <div>
+          <h3>Recruitment agencies</h3>
+          <p>Candidate outreach that fills your pipeline before the role goes live, and business development that brings in the next hiring client.</p>
+        </div>
+        <div>
+          <h3>High-ticket SaaS</h3>
+          <p>Demos booked with the people who sign five-figure contracts.</p>
+        </div>
+        <div>
+          <h3>Accounting firms</h3>
+          <p>Regular conversations with business owners, so new clients don't depend on who refers you before tax season.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof">
+      <h2 class="sec">What I've done before</h2>
+      <div class="proof">
+        <div><strong>$500K</strong><span>a year in cloud costs cut for UiPath</span></div>
+        <div><strong>$216K</strong><span>a year saved for PwC</span></div>
+        <div><strong>€480K</strong><span>in B2B contracts I sold myself, cold</span></div>
+      </div>
+      <p class="logos">Seven years building systems for Bank of America, Heineken, Mercedes-Benz, McDonald's, Deutsche Telekom and MediaMarkt-Saturn. Google Cloud Professional Cloud Architect.</p>
+    </section>
+
+    <section id="how">
+      <h2 class="sec">How we get from zero to booked calls</h2>
+      <ol class="steps">
+        <li><h3>Map your best client</h3><p>A 30-minute call. We pin down who buys from you, why, and what they'd want to hear.</p></li>
+        <li><h3>Build and warm up</h3><p>Sending domains, inboxes, lead lists and copy, set up and warmed for three weeks so emails land in the inbox.</p></li>
+        <li><h3>Run and improve</h3><p>Campaigns go live. Every week you see what was sent, who replied and which message works best.</p></li>
+      </ol>
+    </section>
+
+    <section id="about" class="about">
+      <h2 class="sec">Who's behind it</h2>
+      <div>
+        <p>I'm Alexandru Creanga, a cloud and automation engineer based in the EU. For seven years I've built and run infrastructure for some of the biggest companies in Europe and the US.</p>
+        <p>I also sold my own engineering work by writing to people who didn't know me, and won contract after contract that way. Clockwork Agents is where I do both for you: I set up outreach that keeps running, and I write emails that get answered.</p>
+      </div>
+    </section>
+
+    <div class="close">
+      <h2>Tell me who you want to sell to.</h2>
+      <p>Send a short email with your company and your ideal client. I'll reply with whether I can help, the timeline and the price.</p>
+      <a class="cta" href="mailto:alexandru@getclockworkagents.com?subject=Outbound%20for%20my%20company">Email Alexandru</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Clockwork Agents, Iași, Romania</span>
+    <a href="mailto:alexandru@getclockworkagents.com">alexandru@getclockworkagents.com</a>
+  </footer>
+</div>
+
+<script>
+  // One orchestrated moment: the day lights up step by step on load.
+  (function(){
+    var items = document.querySelectorAll('#day li');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { items.forEach(function(li){ li.classList.add('on'); }); return; }
+    items.forEach(function(li, i){ setTimeout(function(){ li.classList.add('on'); }, 350 + i * 420); });
+  })();
+</script>
+</body>
+</html>
